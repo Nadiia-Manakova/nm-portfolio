@@ -44,3 +44,8 @@ next-env.d.ts
 
 *storybook.log
 storybook-static
+
+.env*
+
+# storybook, зібраний для публікації
+public/storybook
