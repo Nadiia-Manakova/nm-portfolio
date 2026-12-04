@@ -1,12 +1,12 @@
 import { useId } from "react";
 import type { ComponentPropsWithoutRef, MouseEvent } from "react";
 
-export type ButtonVariant = "primary" | "secondary";
+export type ButtonVariant = "primary" | "secondary" | "soft";
 export type ButtonSize = "md" | "lg";
 
 export interface ButtonProps
   extends Omit<ComponentPropsWithoutRef<"button">, "disabled" | "className"> {
-  /** Вигляд кнопки: `primary` на кольорі accent, `secondary` без заливки з межею. */
+  /** Вигляд: `primary` темна заливка, `secondary` без заливки з межею, `soft` персикова заливка. */
   variant?: ButtonVariant;
   /** Розмір: `md` звичайний, `lg` великий. */
   size?: ButtonSize;
@@ -20,28 +20,33 @@ export interface ButtonProps
 }
 
 const base =
-  "inline-flex items-center justify-center rounded-control border-2 font-sans cursor-pointer " +
+  "inline-flex items-center justify-center rounded-control border-[1.5px] font-sans cursor-pointer " +
+  "transition-[transform,background-color,color] duration-150 " +
+  "not-aria-disabled:hover:-translate-y-[2px] motion-reduce:transition-none motion-reduce:transform-none " +
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-text " +
   "aria-disabled:cursor-not-allowed aria-disabled:border-text-muted " +
-  "aria-disabled:bg-surface aria-disabled:text-text-muted";
+  "aria-disabled:bg-surface-deco aria-disabled:text-text-muted";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "border-accent bg-accent text-text " +
-    "not-aria-disabled:hover:bg-surface-deco",
+    "border-text bg-text text-canvas " +
+    "not-aria-disabled:hover:border-accent not-aria-disabled:hover:bg-accent not-aria-disabled:hover:text-text",
   secondary:
-    "border-text-muted bg-transparent text-text " +
-    "not-aria-disabled:hover:bg-surface",
+    "border-text bg-transparent text-text " +
+    "not-aria-disabled:hover:bg-surface-deco",
+  soft:
+    "border-transparent bg-surface-deco text-text " +
+    "not-aria-disabled:hover:bg-accent",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  md: "px-6 py-3 text-ui-s",
-  lg: "px-8 py-4 text-lead",
+  md: "px-button-x-md py-button-y-md text-ui-s",
+  lg: "px-button-x-lg py-button-y-lg text-button-lg",
 };
 
 /**
- * Кнопка дизайн-системи. Дві варіації (`primary`, `secondary`), два розміри
- * (`md`, `lg`), стани default, hover, focus і disabled.
+ * Кнопка дизайн-системи. Три варіації (`primary`, `secondary`, `soft`), два
+ * розміри (`md`, `lg`), стани default, hover, focus і disabled.
  */
 export function Button({
   variant = "primary",

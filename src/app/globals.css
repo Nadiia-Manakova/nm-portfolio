@@ -10,9 +10,8 @@
 @theme {
   /* Colors: reset the default Tailwind palette */
   --color-*: initial;
-  --color-canvas: #fff7e7; /* page background */
-  --color-surface: #ffeac3; /* cards */
-  --color-surface-deco: #ffdebd; /* large decorative circle */
+  --color-canvas: #ffeece; /* page background */
+  --color-surface-deco: #ffdebd; /* cards, large decorative circle, soft button */
   --color-surface-alt: #ffffff; /* bottom strip, icon circles */
   --color-accent: #e29136; /* buttons, button and photo outlines */
   --color-text: #2e1b06;
@@ -20,39 +19,72 @@
   --color-line: #2e1b06; /* card borders, dividers */
   --color-danger: #c0123c; /* error text and error field border */
 
-  /* Font: family is a placeholder until checked in Figma */
-  --font-sans: var(--font-inter), system-ui, sans-serif;
+  /* Fonts: taken from the reference site (manakova-portfolio.vercel.app) */
+  --font-sans: var(--font-onest), system-ui, sans-serif; /* body, UI */
+  --font-display: var(--font-unbounded), var(--font-onest), system-ui, sans-serif; /* H1, logo, card titles */
 
-  /* Text sizes: reset the defaults, then size + line height + tracking + weight */
+  /* Text sizes: reset the defaults, then size + line height + tracking + weight.
+     Sizes are measured on the reference site. Use font-display for
+     display, logo and card-title. */
   --text-*: initial;
-  --text-display: 2.625rem; /* 42px: H1 */
-  --text-display--line-height: 1.2;
-  --text-display--letter-spacing: -0.01em;
+  --text-display: clamp(1.75rem, 4vw, 3.25rem); /* 28px phone, 52px from 1300px wide: H1 (font-display) */
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.03em;
   --text-display--font-weight: 500;
-  --text-lead: 1rem; /* 16px: subtitle, logo */
-  --text-lead--line-height: 1.3;
-  --text-lead--letter-spacing: 0em;
-  --text-lead--font-weight: 500;
-  --text-ui-m: 0.875rem; /* 14px: language switch */
-  --text-ui-m--line-height: 1.2;
+  --text-subtitle: clamp(1.125rem, 2vw, 1.5rem); /* 18px phone, 24px from 1200px wide: line under H1 */
+  --text-subtitle--line-height: 1.3;
+  --text-subtitle--letter-spacing: 0em;
+  --text-subtitle--font-weight: 400;
+  --text-logo: 1.25rem; /* 20px: logo (font-display) */
+  --text-logo--line-height: 1.25;
+  --text-logo--letter-spacing: 0em;
+  --text-logo--font-weight: 600;
+  --text-eyebrow: 0.9375rem; /* 15px: tags above H1, uppercase */
+  --text-eyebrow--line-height: 1.3;
+  --text-eyebrow--letter-spacing: 0.08em;
+  --text-eyebrow--font-weight: 600;
+  --text-card-title: 1rem; /* 16px: card titles (font-display) */
+  --text-card-title--line-height: 1.25;
+  --text-card-title--letter-spacing: 0em;
+  --text-card-title--font-weight: 600;
+  --text-card-icon: 1.375rem; /* 22px: icon glyph in a card */
+  --text-card-icon--line-height: 1;
+  --text-card-icon--letter-spacing: 0em;
+  --text-card-icon--font-weight: 400;
+  --text-lang: 1.0625rem; /* 17px: language switch */
+  --text-lang--line-height: 1.3;
+  --text-lang--letter-spacing: 0em;
+  --text-lang--font-weight: 400;
+  --text-ui-m: 0.875rem; /* 14px: menu, descriptions */
+  --text-ui-m--line-height: 1.4;
   --text-ui-m--letter-spacing: 0em;
   --text-ui-m--font-weight: 400;
-  --text-ui-s: 0.75rem; /* 12px: menu, buttons, card titles */
+  --text-ui-s: 0.8125rem; /* 13px: small UI text, button md, hints, errors */
   --text-ui-s--line-height: 1.2;
   --text-ui-s--letter-spacing: 0em;
-  --text-ui-s--font-weight: 400;
+  --text-ui-s--font-weight: 500;
+  --text-button-lg: 0.9375rem; /* 15px: button lg */
+  --text-button-lg--line-height: 1.2;
+  --text-button-lg--letter-spacing: 0em;
+  --text-button-lg--font-weight: 500;
+
+  /* Button padding (measured on the reference site) */
+  --spacing-button-x-md: 1.375rem; /* 22px */
+  --spacing-button-y-md: 0.625rem; /* 10px */
+  --spacing-button-x-lg: 1.75rem; /* 28px */
+  --spacing-button-y-lg: 0.875rem; /* 14px */
 
   /* Radii: reset the defaults */
   --radius-*: initial;
   --radius-control: 9999px; /* buttons and fields: fully rounded */
-  --radius-card: 1rem; /* 16px: cards */
+  --radius-card: 1.5rem; /* 24px: cards (reference site) */
 
   /* Image aspect ratios (default ones stay) */
   --aspect-cover: 16 / 10; /* project cover (proposed) */
   --aspect-portrait: 1 / 1; /* hero portrait (circle) */
-  --aspect-category: 12 / 5; /* category card */
 
   /* Page-level only: use in page layouts, not inside components */
-  --container-page: 48.75rem; /* 780px content width */
+  --container-page: 90rem; /* 1440px max page width, side gutters included */
+  --spacing-gutter: clamp(1rem, 8.3vw, 5.875rem); /* side padding of the page: 16px on phones, up to 94px (reference site) */
   --spacing-section: 5rem; /* 80px between large sections (proposed) */
 }

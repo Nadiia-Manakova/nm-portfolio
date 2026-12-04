@@ -8,7 +8,7 @@ const description = `
 
 | Параметр | Значення | За замовчуванням |
 | --- | --- | --- |
-| \`variant\` | \`primary\`, \`secondary\` | \`primary\` |
+| \`variant\` | \`primary\`, \`secondary\`, \`soft\` | \`primary\` |
 | \`size\` | \`md\` (звичайний), \`lg\` (великий) | \`md\` |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`disabledReason\` | текст пояснення під вимкненою кнопкою | немає |
@@ -17,26 +17,28 @@ const description = `
 
 ## Варіанти і стани
 
-- **primary**: заливка \`accent\`, текст \`text\`. Контраст тексту на \`accent\` 6,54:1 (потрібно не менше 4,5:1).
-- **secondary**: без заливки, межа \`text-muted\`, текст \`text\`. Контраст межі з фоном сторінки 6,21:1 (потрібно не менше 3:1).
+- **primary**: темна заливка \`text\`, текст \`canvas\`.
+- **secondary**: без заливки, межа \`text\`, текст \`text\`.
+- **soft**: персикова заливка \`surface-deco\`, без межі, текст \`text\`; м'яка кнопка для другорядних дій.
 - **default**: спокійний вигляд.
-- **hover**: primary світлішає до \`surface-deco\`, secondary отримує заливку \`surface\`.
+- **hover**: primary і soft стають оранжевими (\`accent\`, текст \`text\`, контраст 6,54:1), secondary отримує заливку \`surface-deco\`. Усі три на 2 px підіймаються вгору за 0,15 с (без руху, якщо в системі вимкнена анімація).
 - **focus**: контур \`text\` товщиною 2 з відступом від кнопки; видно лише при навігації клавішею Tab. Контраст контуру з фоном 15,45:1 (потрібно не менше 3:1).
-- **disabled**: заливка \`surface\`, текст і межа \`text-muted\`, курсор «заборонено», hover не діє. Кнопка зроблена через \`aria-disabled\`, а не атрибут \`disabled\`, тому лишається у фокусі, а клік нічого не робить. Пояснення в \`disabledReason\` з'являється під кнопкою і зв'язане з нею через \`aria-describedby\`.
+- **disabled**: заливка \`surface-deco\`, текст і межа \`text-muted\`, курсор «заборонено», hover не діє. Кнопка зроблена через \`aria-disabled\`, а не атрибут \`disabled\`, тому лишається у фокусі, а клік нічого не робить. Пояснення в \`disabledReason\` з'являється під кнопкою і зв'язане з нею через \`aria-describedby\`.
 
 ## Токени
 
-- Кольори: \`accent\`, \`surface\`, \`surface-deco\`, \`text\`, \`text-muted\`.
+- Кольори: \`accent\`, \`canvas\`, \`surface-deco\`, \`text\`, \`text-muted\`.
 - Радіус: \`rounded-control\`.
-- Шрифт: \`font-sans\`; розмір тексту \`text-ui-s\` (звичайний) і \`text-lead\` (великий).
-- Відступи: \`px-6 py-3\` (звичайний), \`px-8 py-4\` (великий), \`gap-2\` між кнопкою і поясненням.
+- Шрифт: \`font-sans\` (Onest); розмір тексту \`text-ui-s\` (13 px) і \`text-button-lg\` (15 px), вага 500.
+- Відступи: \`px-button-x-md py-button-y-md\` (22 × 10 px), \`px-button-x-lg py-button-y-lg\` (28 × 14 px), \`gap-2\` між кнопкою і поясненням. Межа 1,5 px.
 
-У \`@theme\` немає токена \`ink-muted\`, тому межа secondary використовує найближчий за роллю \`text-muted\`.
+Розміри, шрифт і поведінка при наведенні взяті з референсу manakova-portfolio.vercel.app.
 
 ## Коли використовувати
 
 - \`primary\`: одна головна дія в блоці.
 - \`secondary\`: додаткова дія поруч із головною.
+- \`soft\`: м'яка другорядна дія на тлі сторінки.
 - \`lg\`: головний заклик на сторінці (hero, фінальний блок).
 - Вимкнену кнопку роби лише з поясненням у \`disabledReason\`, щоб було зрозуміло, чому дія недоступна.
 - Для переходу на іншу сторінку використовуй посилання, а не кнопку.
@@ -64,7 +66,7 @@ const meta = {
     docs: { description: { component: description } },
   },
   argTypes: {
-    variant: { control: "select", options: ["primary", "secondary"] },
+    variant: { control: "select", options: ["primary", "secondary", "soft"] },
     size: { control: "select", options: ["md", "lg"] },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },

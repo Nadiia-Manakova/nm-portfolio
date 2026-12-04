@@ -17,7 +17,7 @@ const input =
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-text " +
   "hover:border-text " +
   "aria-invalid:border-danger " +
-  "disabled:cursor-not-allowed disabled:border-text-muted disabled:bg-surface " +
+  "disabled:cursor-not-allowed disabled:border-text-muted disabled:bg-surface-deco " +
   "disabled:text-text-muted";
 
 /**
