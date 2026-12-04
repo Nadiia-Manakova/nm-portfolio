@@ -22,7 +22,7 @@ export interface ButtonProps
 const base =
   "inline-flex items-center justify-center rounded-control border-[1.5px] font-sans cursor-pointer " +
   "transition-[transform,background-color,color] duration-150 " +
-  "not-aria-disabled:hover:-translate-y-[2px] motion-reduce:transition-none motion-reduce:transform-none " +
+  "not-aria-disabled:hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none " +
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-text " +
   "aria-disabled:cursor-not-allowed aria-disabled:border-text-muted " +
   "aria-disabled:bg-surface-deco aria-disabled:text-text-muted";

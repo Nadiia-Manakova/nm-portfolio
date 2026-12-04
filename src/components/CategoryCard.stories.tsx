@@ -21,7 +21,7 @@ const description = `
 - Кольори: \`surface-deco\` (картка), \`canvas\` (коло знака), \`accent\` (знак), \`text\`.
 - Радіуси: \`rounded-card\` (24 px), \`rounded-control\` (коло).
 - Текст: \`text-card-icon\` (знак, 22 px), \`font-display text-card-title\` (назва), \`text-ui-m\` з прозорістю 80% (опис).
-- Відступи: \`px-5 py-6\` (20 × 24 px), \`gap-2.5\` (10 px), \`mb-2\` під колом; коло 41 px.
+- Відступи: \`px-6 py-6\` (24 × 24 px), \`gap-3\` (12 px), \`mb-2\` під колом; коло 32 px (\`size-8\`).
 
 ## Коли використовувати
 

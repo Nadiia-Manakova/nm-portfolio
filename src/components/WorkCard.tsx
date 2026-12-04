@@ -32,7 +32,7 @@ export function WorkCard({
       className={
         "flex flex-col gap-4 rounded-card border-2 border-line bg-surface-deco p-4 font-sans text-text " +
         "outline-offset-2 focus-visible:outline-2 focus-visible:outline-text " +
-        "transition-transform duration-150 hover:-translate-y-[2px] motion-reduce:transition-none motion-reduce:transform-none"
+        "transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
       }
     >
       <div className="relative aspect-cover w-full overflow-hidden rounded-card">

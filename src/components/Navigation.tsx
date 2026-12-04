@@ -69,7 +69,7 @@ export function Navigation({
         className={
           (open ? "flex " : "hidden ") +
           "absolute top-full left-0 z-10 mt-2 min-w-full flex-col gap-2 rounded-card border-2 border-line bg-surface-alt p-2 " +
-          "md:static md:mt-0 md:flex md:min-w-0 md:flex-row md:flex-wrap md:items-center md:gap-3.5 md:rounded-none md:border-0 md:bg-transparent md:p-0"
+          "md:static md:mt-0 md:flex md:min-w-0 md:flex-row md:flex-wrap md:items-center md:gap-3 md:rounded-none md:border-0 md:bg-transparent md:p-0"
         }
       >
         {items.map((item) => {
@@ -77,7 +77,7 @@ export function Navigation({
           return (
             <li
               key={item.href}
-              className="md:flex md:items-center md:not-first:before:mr-3.5 md:not-first:before:content-['·']"
+              className="md:flex md:items-center md:not-first:before:mr-3 md:not-first:before:content-['·']"
             >
               <Link
                 href={item.href}

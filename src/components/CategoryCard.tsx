@@ -15,10 +15,10 @@ export interface CategoryCardProps {
  */
 export function CategoryCard({ title, description, icon = "#" }: CategoryCardProps) {
   return (
-    <div className="flex flex-col items-start gap-2.5 rounded-card bg-surface-deco px-5 py-6 font-sans text-text">
+    <div className="flex flex-col items-start gap-3 rounded-card bg-surface-deco px-6 py-6 font-sans text-text">
       <span
         aria-hidden="true"
-        className="mb-2 grid size-[41px] place-items-center rounded-control bg-canvas text-card-icon text-accent"
+        className="mb-2 grid size-8 place-items-center rounded-control bg-canvas text-card-icon text-accent"
       >
         {icon}
       </span>
