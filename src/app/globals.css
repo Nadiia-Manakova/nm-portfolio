@@ -1,3 +1,58 @@
 @import "tailwindcss";
 
-/* Design tokens (colors, fonts, spacing) will be defined here in @theme. */
+/*
+ * Design tokens. Names follow role, not colour.
+ * Spacing is not redeclared: use Tailwind steps 2, 3, 4, 6, 8
+ * (8, 12, 16, 24, 32 px), e.g. p-4. Other steps are not used.
+ * Colours are measured from the mockup; text-muted, line, danger,
+ * aspect-cover and spacing-section are proposed (not on the mockup).
+ */
+@theme {
+  /* Colors: reset the default Tailwind palette */
+  --color-*: initial;
+  --color-canvas: #fff7e7; /* page background */
+  --color-surface: #ffeac3; /* cards */
+  --color-surface-deco: #ffdebd; /* large decorative circle */
+  --color-surface-alt: #ffffff; /* bottom strip, icon circles */
+  --color-accent: #e29136; /* buttons, button and photo outlines */
+  --color-text: #2e1b06;
+  --color-text-muted: #6b5a45;
+  --color-line: #2e1b06; /* card borders, dividers */
+  --color-danger: #c0123c; /* error text and error field border */
+
+  /* Font: family is a placeholder until checked in Figma */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  /* Text sizes: reset the defaults, then size + line height + tracking + weight */
+  --text-*: initial;
+  --text-display: 2.625rem; /* 42px: H1 */
+  --text-display--line-height: 1.2;
+  --text-display--letter-spacing: -0.01em;
+  --text-display--font-weight: 500;
+  --text-lead: 1rem; /* 16px: subtitle, logo */
+  --text-lead--line-height: 1.3;
+  --text-lead--letter-spacing: 0em;
+  --text-lead--font-weight: 500;
+  --text-ui-m: 0.875rem; /* 14px: language switch */
+  --text-ui-m--line-height: 1.2;
+  --text-ui-m--letter-spacing: 0em;
+  --text-ui-m--font-weight: 400;
+  --text-ui-s: 0.75rem; /* 12px: menu, buttons, card titles */
+  --text-ui-s--line-height: 1.2;
+  --text-ui-s--letter-spacing: 0em;
+  --text-ui-s--font-weight: 400;
+
+  /* Radii: reset the defaults */
+  --radius-*: initial;
+  --radius-control: 9999px; /* buttons and fields: fully rounded */
+  --radius-card: 1rem; /* 16px: cards */
+
+  /* Image aspect ratios (default ones stay) */
+  --aspect-cover: 16 / 10; /* project cover (proposed) */
+  --aspect-portrait: 1 / 1; /* hero portrait (circle) */
+  --aspect-category: 12 / 5; /* category card */
+
+  /* Page-level only: use in page layouts, not inside components */
+  --container-page: 48.75rem; /* 780px content width */
+  --spacing-section: 5rem; /* 80px between large sections (proposed) */
+}

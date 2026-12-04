@@ -1,0 +1,100 @@
+import { Meta, ColorPalette, ColorItem, Unstyled } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+Усі значення беруться зі змінних у блоці `@theme` у `globals.css`. Тут вони не вписані вручну.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem
+    title="Фон і поверхні"
+    subtitle="canvas, surface, surface-deco, surface-alt"
+    colors={{
+      canvas: 'var(--color-canvas)',
+      surface: 'var(--color-surface)',
+      'surface-deco': 'var(--color-surface-deco)',
+      'surface-alt': 'var(--color-surface-alt)',
+    }}
+  />
+  <ColorItem
+    title="Акцент"
+    subtitle="accent"
+    colors={{ accent: 'var(--color-accent)' }}
+  />
+  <ColorItem
+    title="Текст"
+    subtitle="text, text-muted"
+    colors={{
+      text: 'var(--color-text)',
+      'text-muted': 'var(--color-text-muted)',
+    }}
+  />
+  <ColorItem
+    title="Лінії та помилка"
+    subtitle="line, danger"
+    colors={{
+      line: 'var(--color-line)',
+      danger: 'var(--color-danger)',
+    }}
+  />
+</ColorPalette>
+
+## Шкала шрифтів
+
+<Unstyled>
+<div className="flex flex-col gap-6 text-text">
+  <div className="flex items-baseline gap-6">
+    <code className="w-24 shrink-0 text-ui-m">display</code>
+    <span className="text-display">Nadiia Manakova / Надія Манакова</span>
+  </div>
+  <div className="flex items-baseline gap-6">
+    <code className="w-24 shrink-0 text-ui-m">lead</code>
+    <span className="text-lead">UI/UX дизайнерка та інженерка</span>
+  </div>
+  <div className="flex items-baseline gap-6">
+    <code className="w-24 shrink-0 text-ui-m">ui-m</code>
+    <span className="text-ui-m">Перемикач мови, UA / EN</span>
+  </div>
+  <div className="flex items-baseline gap-6">
+    <code className="w-24 shrink-0 text-ui-m">ui-s</code>
+    <span className="text-ui-s">Меню, кнопки, назви карток</span>
+  </div>
+</div>
+</Unstyled>
+
+## Радіуси
+
+<Unstyled>
+<div className="flex gap-8 text-text">
+  <div className="flex flex-col items-start gap-3">
+    <div className="h-16 w-32 rounded-control border border-line bg-surface" />
+    <code className="text-ui-m">radius-control</code>
+  </div>
+  <div className="flex flex-col items-start gap-3">
+    <div className="h-16 w-32 rounded-card border border-line bg-surface" />
+    <code className="text-ui-m">radius-card</code>
+  </div>
+</div>
+</Unstyled>
+
+## Пропорції
+
+<Unstyled>
+<div className="flex items-end gap-8 text-text">
+  <div className="flex w-40 flex-col items-start gap-3">
+    <div className="aspect-cover w-full border border-line bg-surface" />
+    <code className="text-ui-m">aspect-cover</code>
+  </div>
+  <div className="flex w-24 flex-col items-start gap-3">
+    <div className="aspect-portrait w-full border border-line bg-surface" />
+    <code className="text-ui-m">aspect-portrait</code>
+  </div>
+  <div className="flex w-40 flex-col items-start gap-3">
+    <div className="aspect-category w-full border border-line bg-surface" />
+    <code className="text-ui-m">aspect-category</code>
+  </div>
+</div>
+</Unstyled>
