@@ -1,10 +1,13 @@
 import { Meta, ColorPalette, ColorItem, Unstyled } from '@storybook/addon-docs/blocks';
+import { ContrastTable } from './ContrastTable';
 
 <Meta title="Foundations/Tokens" />
 
 # Токени
 
 Усі значення беруться зі змінних у блоці `@theme` у `globals.css`. Тут вони не вписані вручну.
+
+Код проєкту: [GitHub-репозиторій](https://github.com/Nadiia-Manakova/nm-portfolio).
 
 ## Кольори
 
@@ -40,6 +43,66 @@ import { Meta, ColorPalette, ColorItem, Unstyled } from '@storybook/addon-docs/b
     }}
   />
 </ColorPalette>
+
+## Контраст кольорових пар
+
+Контраст рахується з кольорів `@theme` на місці, тому таблиця завжди збігається з системою. Норма WCAG 2.2 AA: 4,5 : 1 для звичайного тексту, 3 : 1 для великого тексту (від 24 px, або від 19 px жирним) і елементів інтерфейсу.
+
+<Unstyled>
+<ContrastTable />
+</Unstyled>
+
+**Акцентний текст на світлому фоні не проходить норму.** Колір `accent` на `canvas`, `surface-deco` і `surface-alt` дає менше 3 : 1, тож для дрібного тексту (обрана мова, активний пункт меню) він замалий за контрастом. Його можна лишати для декору й заливок (кнопка при ховері: `text` на `accent` проходить). Щоб текст читався, обраний стан варто додатково позначати не лише кольором: жирністю, підкресленням або крапкою. Це вже зроблено для мови й меню (вага 600), `aria-pressed` і `aria-current` також передають стан без кольору.
+
+## Відступи
+
+Відступи беремо лише з п'яти кроків Tailwind. Окремі токени є для кнопок і розкладки сторінки.
+
+<Unstyled>
+<div className="flex flex-col gap-4 text-text">
+  <div className="flex items-center gap-6">
+    <code className="w-40 shrink-0 text-ui-m">2 · 8 px · gap-2</code>
+    <div className="h-4 w-2 bg-accent" />
+  </div>
+  <div className="flex items-center gap-6">
+    <code className="w-40 shrink-0 text-ui-m">3 · 12 px · gap-3</code>
+    <div className="h-4 w-3 bg-accent" />
+  </div>
+  <div className="flex items-center gap-6">
+    <code className="w-40 shrink-0 text-ui-m">4 · 16 px · gap-4</code>
+    <div className="h-4 w-4 bg-accent" />
+  </div>
+  <div className="flex items-center gap-6">
+    <code className="w-40 shrink-0 text-ui-m">6 · 24 px · gap-6</code>
+    <div className="h-4 w-6 bg-accent" />
+  </div>
+  <div className="flex items-center gap-6">
+    <code className="w-40 shrink-0 text-ui-m">8 · 32 px · gap-8</code>
+    <div className="h-4 w-8 bg-accent" />
+  </div>
+</div>
+
+<p className="mt-6 mb-2 text-ui-m font-semibold text-text">Відступи кнопок</p>
+<div className="flex flex-wrap items-end gap-8 text-text">
+  <div className="flex flex-col items-start gap-3">
+    <div className="rounded-control border border-line bg-surface-deco px-button-x-md py-button-y-md text-ui-s">Кнопка md</div>
+    <code className="text-ui-m">px-button-x-md · py-button-y-md</code>
+  </div>
+  <div className="flex flex-col items-start gap-3">
+    <div className="rounded-control border border-line bg-surface-deco px-button-x-lg py-button-y-lg text-button-lg">Кнопка lg</div>
+    <code className="text-ui-m">px-button-x-lg · py-button-y-lg</code>
+  </div>
+</div>
+
+<p className="mt-6 mb-2 text-ui-m font-semibold text-text">Розкладка сторінки (не для компонентів)</p>
+<div className="flex flex-col gap-3 text-text">
+  <div className="flex items-center gap-6">
+    <code className="w-40 shrink-0 text-ui-m">py-section</code>
+    <div className="h-section w-4 bg-surface-deco border border-line" />
+  </div>
+  <p className="text-ui-m text-text-muted">Бокові відступи сторінки: <code>px-gutter</code>, ширина контенту: <code>max-w-container-page</code>.</p>
+</div>
+</Unstyled>
 
 ## Шкала шрифтів
 
