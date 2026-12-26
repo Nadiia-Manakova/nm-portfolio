@@ -88,13 +88,18 @@ export function Navigation({
         }
       >
       <ul className="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center md:gap-3">
-        {items.map((item) => {
+        {items.map((item, index) => {
           const active = item.href === activeHref;
           return (
             <li
               key={item.href}
-              className="md:flex md:items-center md:not-first:before:mr-3 md:not-first:before:content-['·']"
+              className="md:flex md:items-center"
             >
+              {index > 0 && (
+                <span aria-hidden="true" className="hidden md:mr-3 md:inline">
+                  ·
+                </span>
+              )}
               <Link
                 href={item.href}
                 aria-current={active ? "page" : undefined}
