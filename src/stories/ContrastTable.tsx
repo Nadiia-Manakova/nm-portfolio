@@ -7,15 +7,11 @@ type Pair = { fg: string; bg: string; note: string };
 const PAIRS: Pair[] = [
   { fg: "text", bg: "canvas", note: "основний текст на фоні сторінки" },
   { fg: "text", bg: "surface-deco", note: "текст у картках" },
-  { fg: "text", bg: "surface-alt", note: "текст у полях і на нижній смузі" },
   { fg: "text-muted", bg: "canvas", note: "підказки, другорядний текст" },
   { fg: "text-muted", bg: "surface-deco", note: "другорядний текст у картках" },
-  { fg: "text-muted", bg: "surface-alt", note: "підказки в полях" },
-  { fg: "accent", bg: "canvas", note: "обрана мова, активний пункт меню" },
+  { fg: "accent", bg: "canvas", note: "обрана мова, теги над H1" },
   { fg: "accent", bg: "surface-deco", note: "знак «#» у картці" },
-  { fg: "accent", bg: "surface-alt", note: "акцентний текст на білому" },
   { fg: "danger", bg: "canvas", note: "текст помилки" },
-  { fg: "danger", bg: "surface-alt", note: "текст помилки в полі" },
   { fg: "canvas", bg: "text", note: "текст темної кнопки" },
   { fg: "text", bg: "accent", note: "текст кнопки при ховері" },
 ];
@@ -69,7 +65,7 @@ export function ContrastTable() {
     <div className="overflow-x-auto text-text">
       <table className="w-full border-collapse text-left text-ui-m">
         <thead>
-          <tr className="border-b border-line">
+          <tr className="border-b border-text">
             <th className="p-2 font-semibold">Приклад</th>
             <th className="p-2 font-semibold">Текст / фон</th>
             <th className="p-2 font-semibold">Контраст</th>
@@ -81,10 +77,10 @@ export function ContrastTable() {
           {rows.map(({ fg, bg, note, r }) => {
             const v = r === null ? null : verdict(r);
             return (
-              <tr key={`${fg}-${bg}`} className="border-b border-line">
+              <tr key={`${fg}-${bg}`} className="border-b border-text">
                 <td className="p-2">
                   <span
-                    className="inline-block rounded-control border border-line px-4 py-2 text-ui-m"
+                    className="inline-block rounded-control border border-text px-4 py-2 text-ui-m"
                     style={{
                       color: `var(--color-${fg})`,
                       backgroundColor: `var(--color-${bg})`,

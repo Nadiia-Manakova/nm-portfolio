@@ -13,6 +13,7 @@ const description = `
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`disabledReason\` | текст пояснення під вимкненою кнопкою | немає |
 | \`children\` | текст кнопки | немає |
+| \`icon\` | іконка в темному колі праворуч | немає |
 | \`onClick\`, \`type\` та інші атрибути кнопки | як у звичайної кнопки | \`type="button"\` |
 
 ## Варіанти і стани
@@ -20,6 +21,7 @@ const description = `
 - **primary**: темна заливка \`text\`, текст \`canvas\`.
 - **secondary**: без заливки, межа \`text\`, текст \`text\`.
 - **soft**: персикова заливка \`surface-deco\`, без межі, текст \`text\`; м'яка кнопка для другорядних дій.
+- **з іконкою**: \`icon\` стоїть у колі \`text\` (24 px) праворуч, іконка кольором \`canvas\`; відступи \`pl-4 pr-2 py-2\`.
 - **default**: спокійний вигляд.
 - **hover**: primary і soft стають оранжевими (\`accent\`, текст \`text\`, контраст 6,54:1), secondary отримує заливку \`surface-deco\`. Усі три на 2 px підіймаються вгору за 0,15 с (без руху, якщо в системі вимкнена анімація).
 - **focus**: контур \`text\` товщиною 2 з відступом від кнопки; видно лише при навігації клавішею Tab. Контраст контуру з фоном 15,45:1 (потрібно не менше 3:1).
@@ -71,6 +73,10 @@ const meta = {
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
     children: { control: "text" },
+    icon: {
+      control: "boolean",
+      mapping: { true: "↓", false: undefined },
+    },
   },
   args: {
     children: "Написати мені",

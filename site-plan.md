@@ -28,6 +28,8 @@
 
 ## 3. Блоки головної (зверху вниз)
 
+_Оновлено 2026-12-14 за рішеннями заняття 7. На тижні 4 збираємо блоки 1, 2, 6 і 8; блоки 3–5 чекають тижнів 5–6; блок 7 переїжджає на сторінку «Про мене»._
+
 Візуальна основа: типографіка з першого референсу (Behance), анімація скролу й завантаження сторінок з другого (waaark). Кольори: `#E29136`, `#FFEECE`, `#FFDEBD`, текст `#2E1B06`.
 
 1. **Перший екран** _(реалізовано, 2026-11-21)._
@@ -40,12 +42,12 @@
    - Шрифти: Unbounded (заголовки, логотип, назви карток) + Onest (основний текст).
    - Кольори: `#E29136`, `#FFEECE`, `#FFDEBD`, текст `#2E1B06`.
 2. **Як я працюю.** Три кроки в один рядок: дослідження → Figma → код. Під кожним методи та інструменти (JTBD, CJM, юзабіліті-тести / вайрфрейми, прототипи / HTML, CSS, JS, React).
-3. **Вибрані кейси.** Три великі картки: Sophie-Scholl School, Mindful Blossom, Carbonly. На кожній назва, тип, одне речення про задачу, мітка «навчальний проєкт» і роль. У Mindful Blossom виносимо результат тестів: 2–3 учасники, змінені розташування CTA й оформлення підписки.
-4. **Код на GitHub.** Чотири фронтенд-проєкти з демо: [Bookshelf](https://nadiia-manakova.github.io/project-js-debug-dragons/) (HTML, CSS, JS, Vite), [Simply Chocolate](https://nadiia-manakova.github.io/simply_chocolate/) (HTML, CSS, JS), [Phonebook App](https://goit-react-hw-08-six-flame.vercel.app/) (React, Redux), [Water tracker](https://yastigma.github.io/the-DOMinators-frontend-project/signup) (React, Redux, Node.js, MongoDB).
-5. **Інші роботи.** Компактна галерея: два реальні лендинги, Barber, Balbanach, Glory Time, Psycholog. Посилання на сторінку «Інші роботи».
+3. **Вибрані кейси** _(тижні 5–6)._ Три великі картки: Sophie-Scholl School, Mindful Blossom, Carbonly. На кожній назва, тип, одне речення про задачу, мітка «навчальний проєкт» і роль. У Mindful Blossom виносимо результат тестів: 2–3 учасники, змінені розташування CTA й оформлення підписки.
+4. **Код на GitHub** _(тижні 5–6)._ Чотири фронтенд-проєкти з демо: [Bookshelf](https://nadiia-manakova.github.io/project-js-debug-dragons/) (HTML, CSS, JS, Vite), [Simply Chocolate](https://nadiia-manakova.github.io/simply_chocolate/) (HTML, CSS, JS), [Phonebook App](https://goit-react-hw-08-six-flame.vercel.app/) (React, Redux), [Water tracker](https://yastigma.github.io/the-DOMinators-frontend-project/signup) (React, Redux, Node.js, MongoDB).
+5. **Інші роботи** _(тижні 5–6)._ Компактна галерея: два реальні лендинги, Barber, Balbanach, Glory Time, Psycholog. Посилання на сторінку «Інші роботи».
 6. **Коротко про мене.** 2–3 речення: з 2013 у веб-дизайні, графічний дизайн, друк і 3D, зараз маркетингові матеріали в medtech-компанії, Швейцарія. Фото з професійної фотосесії, посилання на «Про мене». Роботодавця не називаємо.
-7. **Навички і інструменти.** Два стовпчики: дизайн (UX-методи, типографіка, адаптивний дизайн, анімація; Figma, Adobe CC) і код (HTML, CSS, JS, React, Node.js; WordPress, GitHub). Окремо мови (німецька Upper-Intermediate, англійська Pre-Intermediate) і навчання в GoIT.
-8. **Контакт.** Фраза-запрошення, [email](mailto:nadiiamanakova33@gmail.com), [LinkedIn](https://www.linkedin.com/in/nadiia-manakova/), [GitHub](https://github.com/Nadiia-Manakova), [Behance](https://www.behance.net/nadiia_manakova), кнопка «Завантажити CV».
+7. **Навички і інструменти** _(переїжджає на сторінку «Про мене», на головній не показуємо)._ Два стовпчики: дизайн (UX-методи, типографіка, адаптивний дизайн, анімація; Figma, Adobe CC) і код (HTML, CSS, JS, React, Node.js; WordPress, GitHub). Окремо мови (німецька Upper-Intermediate, англійська Pre-Intermediate) і навчання в GoIT.
+8. **Контакт.** Фраза-запрошення, [email](mailto:nadiiamanakova33@gmail.com), [LinkedIn](https://www.linkedin.com/in/nadiia-manakova/), [GitHub](https://github.com/Nadiia-Manakova), [Behance](https://www.behance.net/nadiia_manakova), кнопка «Завантажити CV». Тут же заклик до дії, форма заявки й рядок про час відповіді.
 
 ## 4. Рішення (відповіді на питання)
 

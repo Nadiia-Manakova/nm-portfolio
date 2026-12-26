@@ -23,13 +23,17 @@
 | Токен | Значення | Для чого | Приклад |
 | --- | --- | --- | --- |
 | `canvas` | #ffeece | фон сторінки | `bg-canvas` |
-| `surface-deco` | #ffdebd | картки, велике декоративне коло, фон `soft`-кнопки й вимкненої кнопки | `bg-surface-deco` |
-| `surface-alt` | #ffffff | нижня смуга, кола іконок, фон поля форми | `bg-surface-alt` |
+| `surface-deco` | #ffdebd | картки, велике декоративне коло, фон `soft`-кнопки й вимкненої кнопки, ховер | `bg-surface-deco` |
 | `accent` | #e29136 | ховер кнопок, обрана мова й активний пункт меню, межі кнопок і фото | `bg-accent`, `text-accent` |
-| `text` | #2e1b06 | основний текст, темна кнопка | `text-text` |
+| `text` | #2e1b06 | основний текст, темна кнопка, межі карток і розділювачі | `text-text`, `border-text` |
 | `text-muted` | #6b5a45 | другорядний текст, підказки, межа поля, вимкнений стан | `text-text-muted` |
-| `line` | #2e1b06 | межі карток, розділювачі | `border-line` |
 | `danger` | #c0123c | текст помилки й межа поля з помилкою | `text-danger` |
+
+Білого кольору в системі немає: поля, меню й кнопки мають фон `canvas` і тонку межу.
+
+## Межі
+
+- Межа завжди 1,5 px: клас `border-thin` (для лівої `border-l-thin`). `border-2` не використовувати.
 
 ## Типографіка
 
@@ -39,6 +43,7 @@
 | Клас | Розмір | Де |
 | --- | --- | --- |
 | `text-display` | 28→52px (`clamp`) | H1, з `font-display` |
+| `text-title` | 28→44px (`clamp`) | заголовки секцій H2, з `font-display` |
 | `text-subtitle` | 18→24px (`clamp`) | рядок під H1 |
 | `text-logo` | 20px | логотип, з `font-display` |
 | `text-eyebrow` | 15px, uppercase | теги над H1 |
@@ -54,20 +59,24 @@
 - Відступи: беремо кроки Tailwind 2, 3, 4, 6, 8 (8, 12, 16, 24, 32 px), наприклад `p-4`, `gap-2`, `mt-6`.
 - Відступи кнопок: `px-button-x-md` (22px), `py-button-y-md` (10px), `px-button-x-lg` (28px), `py-button-y-lg` (14px).
 - Радіуси: `rounded-control` (повністю заокруглені кнопки й поля), `rounded-card` (24px, картки).
-- Пропорції: `aspect-cover` (16/10, обкладинка роботи), `aspect-portrait` (1/1, портрет у колі). Стандартні `aspect-*` лишаються.
+- Пропорції: `aspect-cover` (16/10, обкладинка роботи), `aspect-photo` (3/4, вертикальне фото). Для квадрата стандартний `aspect-square`. Стандартні `aspect-*` лишаються.
 - Лише для сторінок, не для компонентів: `max-w-container-page` (1440px), `px-gutter` (бокові відступи: 16px на телефоні, до 94px), `py-section` (80px між великими секціями).
+- Своя утиліта `writing-vertical` (вертикальний підпис).
 
 ## Компоненти
 
 Лежать у `src/components/`, історія поруч (`<Компонент>.stories.tsx`, одна історія на компонент, `title` латиницею).
 
-- `Button` (Components/Button). `variant`: `primary` (темна), `secondary` (з межею), `soft` (персикова); `size`: `md`, `lg`; `disabled`, `disabledReason`. Ховер: primary і soft стають `accent`, secondary отримує `bg-surface-deco`, усі на 2px вгору. Disabled через `aria-disabled`, пояснення під кнопкою звʼязане через `aria-describedby`.
-- `FormField` (Components/FormField). Поле з підписом над ним: `label`, `defaultValue`, `error`, `disabled` й атрибути input. Стани: default, hover, focus, disabled, помилка (межа `danger`, іконка й текст під полем, `aria-invalid`, `aria-describedby`). Межа `text-muted`, не `line`.
+- `Button` (Components/Button). `variant`: `primary` (темна), `secondary` (з межею), `soft` (персикова); `icon` (іконка в темному колі праворуч); `size`: `md`, `lg`; `disabled`, `disabledReason`. Ховер: primary і soft стають `accent`, secondary отримує `bg-surface-deco`, усі на 2px вгору. Disabled через `aria-disabled`, пояснення під кнопкою звʼязане через `aria-describedby`.
+- `FormField` (Components/FormField). Поле з підписом над ним: `label`, `defaultValue`, `error`, `disabled`, `multiline` (textarea) й атрибути input. Стани: default, hover, focus, disabled, помилка (межа `danger`, іконка й текст під полем, `aria-invalid`, `aria-describedby`). Межа `text-muted`, не `line`.
 - `WorkCard` (Components/WorkCard). Клікабельна картка роботи, весь блок — посилання: `title`, `description`, `href`, `image` (імпорт із `src/assets`), `imageAlt`. Приклад обкладинки: `work-cover-sample.svg`.
-- `Navigation` (Components/Navigation). `items` (`{ label, href }`), `activeHref`, `label`, `menuLabel`. Від 768px пункти в рядок через «·», на вузькому екрані кнопка «Меню» (відкрите меню поверх контенту, закривається Escape). Активний пункт: `text-accent`, вага 600, `aria-current="page"`.
+- `Navigation` (Components/Navigation). `items` (`{ label, href }`), `activeHref`, `label`, `menuLabel`, `menuExtra` (мови й CV у меню-бургері). Від 768px пункти в рядок через «·», на вузькому екрані кнопка-бургер праворуч, `menuLabel` це її назва для скрінрідерів (відкрите меню поверх контенту, закривається Escape). Активний пункт: підкреслення, вага 600, `aria-current="page"`.
 - `CategoryCard` (Components/CategoryCard). Некліковна картка категорії: `title`, `description`, `icon` (за замовчуванням «#»). Знак у колі `canvas`.
 - `LanguageSwitch` (Components/LanguageSwitch). EN | DE | UA: `languages` (`{ code, label }`), `defaultValue`, `onChange`, `label`. Обрана мова: `aria-pressed`, `text-accent`, вага 600. Переклад поки не підключений.
-- Головна (`src/app/page.tsx`): перший екран у `src/app/Hero.tsx`, зібраний з `Navigation`, `LanguageSwitch`, `Button`, `CategoryCard`; картинка `src/assets/hero-visual.webp`.
+- Сайт багатосторінковий: `/`, `/cases`, `/about`, `/contact`, `/reviews`. Шапка `Header` і `Footer` стоять у `src/app/layout.tsx`. Меню веде на сторінки, не на якорі.
+- Головна: `Hero`, `Process`, `About`, `Contact` із `src/components/sections/`. Фото в `src/assets/photos/`.
+- `SplitSection` (`sections/`): асиметрична секція, у якій фото розбиває заголовок на дві частини. Нові секції роби через неї.
+- `Process` («Як я працюю»): текст кроків по лівому краю; до `lg:` кроки один під одним (фото `w-3/4`, по черзі праворуч і ліворуч), від `lg:` три в ряд асиметрично: однакові фото (по 1/4 ширини), рівні проміжки, перший і третій на одній висоті, середній нижче на `section` (80px). `CategoryCard` тут не використовується.
 
 ## Правила
 
@@ -76,6 +85,8 @@
 - Відступи в компонентах тільки з кроків 8, 12, 16, 24 і 32 px (числа 2, 3, 4, 6, 8 у класах). Токени розкладки сторінки (`container-page`, `gutter`, `section`) лише на сторінках.
 - Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#e29136]`) заборонені.
 - Нові кольори не додавати. Потрібен новий токен — спершу спитай мене.
+- Ширини курсу в класах Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовувати.
+- Секції сторінок лежать у `src/components/sections/`, кожна окремим компонентом. Це не компоненти дизайн-системи, історії в Storybook їм не потрібні.
 - Використовуй готові компоненти замість нових. Новий компонент створюй, лише якщо готового немає.
 - Кожен інтерактивний елемент має стани default, hover, focus (`focus-visible:outline-2 focus-visible:outline-text`) і disabled; поле форми ще й стан помилки.
 - Вимкнену кнопку роби через `aria-disabled` з поясненням (`disabledReason`), а не атрибутом `disabled`.
@@ -85,5 +96,6 @@
 ## Посилання
 
 - План сайту: `site-plan.md` (у корені проєкту).
+- Опис головної сторінки (секції, тексти, поведінка на ширинах): `docs/homepage.md`.
 - Storybook: `npm run storybook`, http://localhost:6006 (сторінка токенів: Foundations/Tokens).
 - Репозиторій: https://github.com/Nadiia-Manakova/nm-portfolio

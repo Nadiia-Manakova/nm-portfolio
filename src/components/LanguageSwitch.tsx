@@ -48,7 +48,7 @@ export function LanguageSwitch({
             onChange?.(language.code);
           }}
           className={
-            "cursor-pointer px-2 transition-colors duration-150 not-first:border-l-[1.5px] not-first:border-line " +
+            "cursor-pointer px-2 transition-colors duration-150 not-first:border-l-thin not-first:border-text " +
             "outline-offset-2 focus-visible:outline-2 focus-visible:outline-text " +
             "aria-pressed:font-semibold aria-pressed:text-accent not-aria-pressed:hover:text-accent"
           }

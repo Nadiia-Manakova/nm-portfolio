@@ -9,10 +9,12 @@ export interface FormFieldProps
   error?: string;
   /** Вимкнене поле. */
   disabled?: boolean;
+  /** Багаторядкове поле (textarea) для довгого тексту. */
+  multiline?: boolean;
 }
 
 const input =
-  "w-full rounded-control border-2 border-text-muted bg-surface-alt px-4 py-3 " +
+  "w-full border-thin border-text-muted bg-canvas px-4 py-3 " +
   "font-sans text-ui-m text-text placeholder:text-text-muted " +
   "outline-offset-2 focus-visible:outline-2 focus-visible:outline-text " +
   "hover:border-text " +
@@ -29,25 +31,33 @@ export function FormField({
   error,
   disabled = false,
   type = "text",
+  multiline = false,
   ...rest
 }: FormFieldProps) {
   const id = useId();
   const errorId = `${id}-error`;
+  const shared = {
+    id,
+    disabled,
+    "aria-invalid": error ? true : undefined,
+    "aria-describedby": error ? errorId : undefined,
+  };
 
   return (
-    <div className="flex flex-col items-start gap-2">
+    <div className="flex w-full flex-col items-start gap-2">
       <label htmlFor={id} className="text-ui-m text-text">
         {label}
       </label>
-      <input
-        {...rest}
-        id={id}
-        type={type}
-        disabled={disabled}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
-        className={input}
-      />
+      {multiline ? (
+        <textarea
+          {...(rest as ComponentPropsWithoutRef<"textarea">)}
+          {...shared}
+          rows={3}
+          className={`${input} resize-none rounded-card`}
+        />
+      ) : (
+        <input {...rest} {...shared} type={type} className={`${input} rounded-control`} />
+      )}
       {error && (
         <p id={errorId} className="flex items-center gap-2 text-ui-s text-danger">
           <svg

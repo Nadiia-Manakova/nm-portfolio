@@ -12,11 +12,12 @@ const description = `
 | \`defaultValue\` | початкове значення; якщо є, поле «заповнене» | порожньо |
 | \`error\` | текст помилки; якщо заданий, поле в стані помилки | немає |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
+| \`multiline\` | багаторядкове поле на 3 рядки | \`false\` |
 | \`placeholder\`, \`type\`, \`name\`, \`onChange\` та інші атрибути поля | як у звичайного input | \`type="text"\` |
 
 ## Варіанти і стани
 
-- **default**: межа \`text-muted\` (контраст з фоном поля 6,62:1, потрібно не менше 3:1), заливка \`surface-alt\`, підказка \`text-muted\`.
+- **default**: межа \`text-muted\` (контраст з фоном поля 6,62:1, потрібно не менше 3:1), заливка \`canvas\`, обводка 1,5 px, підказка \`text-muted\`.
 - **hover**: межа темнішає до \`text\`.
 - **focus**: контур \`text\` товщиною 2 з відступом від поля, видно при навігації клавішею Tab. Контраст контуру з фоном 15,45:1 (потрібно не менше 3:1).
 - **заповнене**: у полі є значення, текст \`text\`.
@@ -27,8 +28,8 @@ const description = `
 
 ## Токени
 
-- Кольори: \`text\`, \`text-muted\`, \`surface-alt\`, \`surface-deco\`, \`danger\`.
-- Радіус: \`rounded-control\`.
+- Кольори: \`text\`, \`text-muted\`, \`canvas\`, \`surface-deco\`, \`danger\`.
+- Радіус: \`rounded-control\`, для багаторядкового поля \`rounded-card\`.
 - Шрифт: \`font-sans\`; розмір тексту \`text-ui-m\` (підпис і значення), \`text-ui-s\` (помилка, 13 px).
 - Відступи: \`px-4 py-3\` у полі, \`gap-2\` між підписом, полем і помилкою.
 
@@ -38,7 +39,7 @@ const description = `
 
 - Короткий однорядковий текст: ім'я, пошта, тема.
 - Помилку показуй текстом під полем, а не лише кольором: у ній має бути сказано, що виправити.
-- Для кількох рядків тексту або вибору зі списку потрібен інший компонент.
+- Для кількох рядків тексту увімкни \`multiline\`; для вибору зі списку потрібен інший компонент.
 
 ## Як брати в код
 
@@ -63,6 +64,7 @@ const meta = {
     defaultValue: { control: "text" },
     error: { control: "text" },
     disabled: { control: "boolean" },
+    multiline: { control: "boolean" },
     placeholder: { control: "text" },
   },
   args: {
@@ -71,6 +73,7 @@ const meta = {
     defaultValue: "",
     error: "",
     disabled: false,
+    multiline: false,
   },
 } satisfies Meta<typeof FormField>;
 

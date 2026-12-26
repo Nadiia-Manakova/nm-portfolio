@@ -4,7 +4,7 @@
  * Design tokens. Names follow role, not colour.
  * Spacing is not redeclared: use Tailwind steps 2, 3, 4, 6, 8
  * (8, 12, 16, 24, 32 px), e.g. p-4. Other steps are not used.
- * Colours are measured from the mockup; text-muted, line, danger,
+ * Colours are measured from the mockup; text-muted, danger,
  * aspect-cover and spacing-section are proposed (not on the mockup).
  */
 @theme {
@@ -12,11 +12,9 @@
   --color-*: initial;
   --color-canvas: #ffeece; /* page background */
   --color-surface-deco: #ffdebd; /* cards, large decorative circle, soft button */
-  --color-surface-alt: #ffffff; /* bottom strip, icon circles */
   --color-accent: #e29136; /* buttons, button and photo outlines */
   --color-text: #2e1b06;
   --color-text-muted: #6b5a45;
-  --color-line: #2e1b06; /* card borders, dividers */
   --color-danger: #c0123c; /* error text and error field border */
 
   /* Fonts: taken from the reference site (manakova-portfolio.vercel.app) */
@@ -68,6 +66,11 @@
   --text-button-lg--letter-spacing: 0em;
   --text-button-lg--font-weight: 500;
 
+  --text-title: clamp(1.75rem, 3vw, 2.75rem); /* 28px phone, 44px wide: section headings H2 (font-display) */
+  --text-title--line-height: 1.2;
+  --text-title--letter-spacing: -0.02em;
+  --text-title--font-weight: 400;
+
   /* Button padding (measured on the reference site) */
   --spacing-button-x-md: 1.375rem; /* 22px */
   --spacing-button-y-md: 0.625rem; /* 10px */
@@ -81,10 +84,27 @@
 
   /* Image aspect ratios (default ones stay) */
   --aspect-cover: 16 / 10; /* project cover (proposed) */
-  --aspect-portrait: 1 / 1; /* hero portrait (circle) */
+  --aspect-photo: 3 / 4; /* vertical photo in a section */
 
   /* Page-level only: use in page layouts, not inside components */
   --container-page: 90rem; /* 1440px max page width, side gutters included */
   --spacing-gutter: clamp(1rem, 8.3vw, 5.875rem); /* side padding of the page: 16px on phones, up to 94px (reference site) */
   --spacing-section: 5rem; /* 80px between large sections (proposed) */
+}
+
+/* Vertical caption of a collapsed strip */
+@utility writing-vertical {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+/* Thin 1.5px outline, the same on buttons, fields, cards and menu */
+@utility border-thin {
+  border-style: solid;
+  border-width: 1.5px;
+}
+
+@utility border-l-thin {
+  border-left-style: solid;
+  border-left-width: 1.5px;
 }

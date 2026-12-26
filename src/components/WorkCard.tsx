@@ -30,7 +30,7 @@ export function WorkCard({
     <Link
       href={href}
       className={
-        "flex flex-col gap-4 rounded-card border-2 border-line bg-surface-deco p-4 font-sans text-text " +
+        "flex flex-col gap-4 rounded-card border-thin border-text bg-surface-deco p-4 font-sans text-text " +
         "outline-offset-2 focus-visible:outline-2 focus-visible:outline-text " +
         "transition-transform duration-150 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:transform-none"
       }
