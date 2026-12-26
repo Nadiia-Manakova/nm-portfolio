@@ -1,3 +1,5 @@
+import { TextLink } from "@/components/TextLink";
+
 export function Footer({ className = "" }: { className?: string }) {
   return (
     <footer id="footer" className={`rounded-t-card bg-text text-canvas ${className}`}>
@@ -10,12 +12,9 @@ export function Footer({ className = "" }: { className?: string }) {
           Швейцарія
         </address>
         <p className="flex gap-4 text-ui-s">
-          <a
-            href="#header"
-            className="underline outline-offset-2 hover:text-accent focus-visible:outline-2 focus-visible:outline-canvas"
-          >
+          <TextLink href="#header" tone="inverse">
             Нагору
-          </a>
+          </TextLink>
           <span>© 2026</span>
         </p>
       </div>

@@ -69,6 +69,8 @@
 
 - `Button` (Components/Button). `variant`: `primary` (темна), `secondary` (з межею), `soft` (персикова); `icon` (іконка в темному колі праворуч); `size`: `md`, `lg`; `disabled`, `disabledReason`. Ховер: primary і soft стають `accent`, secondary отримує `bg-surface-deco`, усі на 2px вгору. Disabled через `aria-disabled`, пояснення під кнопкою звʼязане через `aria-describedby`.
 - `FormField` (Components/FormField). Поле з підписом над ним: `label`, `defaultValue`, `error`, `disabled`, `multiline` (textarea) й атрибути input. Стани: default, hover, focus, disabled, помилка (межа `danger`, іконка й текст під полем, `aria-invalid`, `aria-describedby`). Межа `text-muted`, не `line`.
+- `Checkbox` (Components/Checkbox). Прапорець із підписом: `label`, `error`, `disabled`, `defaultChecked` й атрибути input.
+- `TextLink` (Components/TextLink). Підкреслене посилання: `href`, `tone` (`default`, `inverse` для темного фону), `disabled`. Розмір тексту бере від батьківського елемента.
 - `WorkCard` (Components/WorkCard). Клікабельна картка роботи, весь блок — посилання: `title`, `description`, `href`, `image` (імпорт із `src/assets`), `imageAlt`. Приклад обкладинки: `work-cover-sample.svg`.
 - `Navigation` (Components/Navigation). `items` (`{ label, href }`), `activeHref`, `label`, `menuLabel`, `menuExtra` (мови й CV у меню-бургері). Від 768px пункти в рядок через «·», на вузькому екрані кнопка-бургер праворуч, `menuLabel` це її назва для скрінрідерів (відкрите меню поверх контенту, закривається Escape). Активний пункт: підкреслення, вага 600, `aria-current="page"`.
 - `CategoryCard` (Components/CategoryCard). Некліковна картка категорії: `title`, `description`, `icon` (за замовчуванням «#»). Знак у колі `canvas`.

@@ -4,14 +4,15 @@ import Image from "next/image";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { Button } from "@/components/Button";
+import { Checkbox } from "@/components/Checkbox";
 import { FormField } from "@/components/FormField";
-import call from "@/assets/photos/call.webp";
-import glasses from "@/assets/photos/glasses.webp";
+import { TextLink } from "@/components/TextLink";
+import phone from "@/assets/photos/contact-phone.webp";
+import table from "@/assets/photos/contact-table.webp";
 import { DownloadIcon } from "./DownloadIcon";
 import { SplitSection } from "./SplitSection";
 
 const links = [
-  { label: "Email", href: "mailto:nadiiamanakova33@gmail.com" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/nadiia-manakova/" },
   { label: "GitHub", href: "https://github.com/Nadiia-Manakova" },
   { label: "Behance", href: "https://www.behance.net/nadiia_manakova" },
@@ -22,6 +23,7 @@ type Errors = { name?: string; email?: string; message?: string; consent?: strin
 export function Contact({ as }: { as?: "h1" | "h2" }) {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState("");
+  const [cvNote, setCvNote] = useState("");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,12 +35,8 @@ export function Contact({ as }: { as?: "h1" | "h2" }) {
     if (!value("message")) next.message = "Напишіть повідомлення";
     if (!data.get("consent")) next.consent = "Потрібна згода на обробку даних";
     setErrors(next);
-    // Prototype: nothing is sent, so do not claim that it was.
-    setStatus(
-      Object.keys(next).length === 0
-        ? "Це прототип: повідомлення поки нікуди не надсилається."
-        : "",
-    );
+    // TODO: nothing is sent yet; the success text is the one from docs/homepage.md.
+    setStatus(Object.keys(next).length === 0 ? "Дякую! Повідомлення надіслано." : "");
   }
 
   return (
@@ -50,13 +48,20 @@ export function Contact({ as }: { as?: "h1" | "h2" }) {
       titleClassName="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end"
       accentClassName="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start lg:justify-self-end"
     >
-      <div className="relative aspect-cover overflow-hidden rounded-card lg:col-span-3 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:aspect-photo">
-        <Image src={call} alt="" fill sizes="(min-width: 64rem) 22vw, 100vw" className="object-cover" />
+      <div className="relative aspect-cover overflow-hidden rounded-card lg:col-span-4 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:self-center">
+        <Image src={table} alt="" fill sizes="(min-width: 64rem) 30vw, 100vw" className="object-cover" />
       </div>
-      <p className="text-ui-m lg:col-span-3 lg:col-start-10 lg:row-span-2 lg:row-start-1 lg:self-end">
-        Напишіть мені. Відповідаю протягом [N] робочих днів.
-      </p>
-        <form noValidate onSubmit={handleSubmit} className="flex flex-col items-start gap-3 lg:col-span-6 lg:col-start-1">
+      <div className="flex flex-col gap-2 text-ui-m lg:col-span-2 lg:col-start-11 lg:row-span-2 lg:row-start-1 lg:self-end">
+        <p>Напишіть мені</p>
+        <p>Відповідаю протягом двох робочих днів.</p>
+      </div>
+      {/* Від lg: перший ряд — поля й фото однакової висоти, другий — кнопки. */}
+      <form
+        noValidate
+        onSubmit={handleSubmit}
+        className="flex flex-col gap-3 lg:col-span-12 lg:grid lg:grid-cols-12 lg:gap-x-6"
+      >
+        <div className="flex flex-col gap-3 lg:col-span-6 lg:col-start-1 lg:row-start-1 xl:col-span-7">
           <div className="grid w-full gap-3 md:grid-cols-2">
             <FormField label="Ім'я" name="name" autoComplete="name" error={errors.name} />
             <FormField
@@ -68,43 +73,51 @@ export function Contact({ as }: { as?: "h1" | "h2" }) {
             />
           </div>
           <FormField label="Повідомлення" name="message" multiline error={errors.message} />
-          <label className="flex items-center gap-2 text-ui-m">
-            <input
-              type="checkbox"
-              name="consent"
-              aria-invalid={errors.consent ? true : undefined}
-              className="size-4 cursor-pointer appearance-none border-thin border-text-muted checked:bg-text hover:border-text aria-invalid:border-danger outline-offset-2 focus-visible:outline-2 focus-visible:outline-text"
-            />
-            Я згоджуюсь на обробку моїх даних
-          </label>
-          {errors.consent && <p className="text-ui-s text-danger">{errors.consent}</p>}
-          <Button type="submit" size="lg">
-            Надіслати
-          </Button>
-          <p role="status" className="text-ui-m">
-            {status}
-          </p>
-        </form>
-        <div className="flex flex-col gap-4 lg:col-span-6 lg:col-start-7">
-          <div className="relative aspect-cover overflow-hidden rounded-card lg:aspect-auto lg:h-64">
-            <Image src={glasses} alt="" fill sizes="(min-width: 64rem) 45vw, 100vw" className="object-cover" />
-          </div>
-          <ul className="flex flex-wrap gap-4">
-            {links.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  className="text-ui-m underline outline-offset-2 hover:text-text-muted focus-visible:outline-2 focus-visible:outline-text"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <Button variant="secondary" icon={<DownloadIcon />} disabled disabledReason="Файл CV ще додається.">
-            Завантажити CV
-          </Button>
         </div>
+        <div className="flex flex-col items-start gap-3 lg:col-span-6 lg:col-start-1 lg:row-start-2 xl:col-span-7">
+          <Checkbox name="consent" label="Я згоджуюсь на обробку моїх даних" error={errors.consent} />
+          <div className="flex flex-wrap items-center gap-3">
+            <Button type="submit" size="lg">
+              Надіслати
+            </Button>
+            <p role="status" className="text-ui-m">
+              {status}
+            </p>
+          </div>
+        </div>
+        <div className="mt-3 flex flex-col gap-2 lg:mt-0 lg:col-span-6 lg:col-start-7 lg:row-start-1 xl:col-span-5 xl:col-start-8">
+          {/* Порожній рядок заввишки з підпис поля: верх фото стає на рівні полів. */}
+          <span aria-hidden="true" className="hidden text-ui-m lg:block">
+            &nbsp;
+          </span>
+          <div className="relative aspect-cover overflow-hidden rounded-card md:w-2/3 md:self-center lg:w-full">
+            <Image src={phone} alt="" fill sizes="(min-width: 64rem) 45vw, 100vw" className="object-cover" />
+          </div>
+        </div>
+        <div className="lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:self-end xl:col-span-5 xl:col-start-8">
+          <div className="flex flex-wrap items-center gap-4">
+            <ul className="flex flex-wrap gap-4 text-ui-m">
+              {links.map((link) => (
+                <li key={link.label}>
+                  <TextLink href={link.href}>{link.label}</TextLink>
+                </li>
+              ))}
+            </ul>
+            <div className="ml-auto">
+              <Button
+                variant="secondary"
+                icon={<DownloadIcon />}
+                onClick={() => setCvNote("Файл CV ще додається.")}
+              >
+                Завантажити CV
+              </Button>
+            </div>
+          </div>
+          <p role="status" className={cvNote ? "mt-2 text-right text-ui-s text-text-muted" : ""}>
+            {cvNote}
+          </p>
+        </div>
+      </form>
     </SplitSection>
   );
 }

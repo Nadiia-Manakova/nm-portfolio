@@ -83,11 +83,11 @@ import { ContrastTable } from './ContrastTable';
 <p className="mt-6 mb-2 text-ui-m font-semibold text-text">Відступи кнопок</p>
 <div className="flex flex-wrap items-end gap-8 text-text">
   <div className="flex flex-col items-start gap-3">
-    <div className="rounded-control border border-text bg-surface-deco px-button-x-md py-button-y-md text-ui-s">Кнопка md</div>
+    <div className="rounded-control border-thin border-text bg-surface-deco px-button-x-md py-button-y-md text-ui-s">Кнопка md</div>
     <code className="text-ui-m">px-button-x-md · py-button-y-md</code>
   </div>
   <div className="flex flex-col items-start gap-3">
-    <div className="rounded-control border border-text bg-surface-deco px-button-x-lg py-button-y-lg text-button-lg">Кнопка lg</div>
+    <div className="rounded-control border-thin border-text bg-surface-deco px-button-x-lg py-button-y-lg text-button-lg">Кнопка lg</div>
     <code className="text-ui-m">px-button-x-lg · py-button-y-lg</code>
   </div>
 </div>
@@ -96,9 +96,24 @@ import { ContrastTable } from './ContrastTable';
 <div className="flex flex-col gap-3 text-text">
   <div className="flex items-center gap-6">
     <code className="w-40 shrink-0 text-ui-m">py-section</code>
-    <div className="h-section w-4 bg-surface-deco border border-text" />
+    <div className="h-section w-4 bg-surface-deco border-thin border-text" />
   </div>
   <p className="text-ui-m text-text-muted">Бокові відступи сторінки: <code>px-gutter</code>, ширина контенту: <code>max-w-container-page</code>.</p>
+</div>
+</Unstyled>
+
+## Шрифти
+
+<Unstyled>
+<div className="flex flex-col gap-4 text-text">
+  <div className="flex items-baseline gap-6">
+    <code className="w-24 shrink-0 text-ui-m">font-sans</code>
+    <span className="font-sans text-subtitle">Onest: текст і інтерфейс</span>
+  </div>
+  <div className="flex items-baseline gap-6">
+    <code className="w-24 shrink-0 text-ui-m">font-display</code>
+    <span className="font-display text-subtitle">Unbounded: H1, логотип, назви карток</span>
+  </div>
 </div>
 </Unstyled>
 
@@ -158,12 +173,31 @@ import { ContrastTable } from './ContrastTable';
 <Unstyled>
 <div className="flex gap-8 text-text">
   <div className="flex flex-col items-start gap-3">
-    <div className="h-16 w-32 rounded-control border border-text bg-surface-deco" />
+    <div className="h-16 w-32 rounded-control border-thin border-text bg-surface-deco" />
     <code className="text-ui-m">radius-control</code>
   </div>
   <div className="flex flex-col items-start gap-3">
-    <div className="h-16 w-32 rounded-card border border-text bg-surface-deco" />
+    <div className="h-16 w-32 rounded-card border-thin border-text bg-surface-deco" />
     <code className="text-ui-m">radius-card</code>
+  </div>
+</div>
+</Unstyled>
+
+## Межі й утиліти
+
+<Unstyled>
+<div className="flex items-end gap-8 text-text">
+  <div className="flex flex-col items-start gap-3">
+    <div className="h-16 w-32 border-thin border-text" />
+    <code className="text-ui-m">border-thin</code>
+  </div>
+  <div className="flex flex-col items-start gap-3">
+    <div className="h-16 w-32 border-l-thin border-text" />
+    <code className="text-ui-m">border-l-thin</code>
+  </div>
+  <div className="flex flex-col items-start gap-3">
+    <span className="writing-vertical text-ui-s">Вертикальний підпис</span>
+    <code className="text-ui-m">writing-vertical</code>
   </div>
 </div>
 </Unstyled>
@@ -173,11 +207,11 @@ import { ContrastTable } from './ContrastTable';
 <Unstyled>
 <div className="flex items-end gap-8 text-text">
   <div className="flex w-40 flex-col items-start gap-3">
-    <div className="aspect-cover w-full border border-text bg-surface-deco" />
+    <div className="aspect-cover w-full border-thin border-text bg-surface-deco" />
     <code className="text-ui-m">aspect-cover</code>
   </div>
   <div className="flex w-24 flex-col items-start gap-3">
-    <div className="aspect-photo w-full border border-text bg-surface-deco" />
+    <div className="aspect-photo w-full border-thin border-text bg-surface-deco" />
     <code className="text-ui-m">aspect-photo</code>
   </div>
 </div>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { TextLink } from "@/components/TextLink";
 import flatlay from "@/assets/photos/flatlay.webp";
 import reading from "@/assets/photos/reading.webp";
 import standing from "@/assets/photos/standing.webp";
@@ -26,12 +26,9 @@ export function About({ as }: { as?: "h1" | "h2" }) {
         </p>
         {/* На самій сторінці /about посилання вело б саме на себе. */}
         {as !== "h1" && (
-          <Link
-            href="/about"
-            className="text-ui-m underline outline-offset-2 hover:text-text-muted focus-visible:outline-2 focus-visible:outline-text"
-          >
-            Більше про мене
-          </Link>
+          <p className="text-ui-m">
+            <TextLink href="/about">Більше про мене</TextLink>
+          </p>
         )}
       </div>
       <div className={`${photo} lg:col-span-4 lg:col-start-4 lg:row-start-3`}>

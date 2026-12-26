@@ -9,7 +9,10 @@ export interface FormFieldProps
   error?: string;
   /** Вимкнене поле. */
   disabled?: boolean;
-  /** Багаторядкове поле (textarea) для довгого тексту. */
+  /**
+   * Багаторядкове поле (textarea) для довгого тексту. Має щонайменше 3 рядки й
+   * займає вільну висоту, якщо батьківський flex-стовпчик вищий за вміст.
+   */
   multiline?: boolean;
 }
 
@@ -44,7 +47,7 @@ export function FormField({
   };
 
   return (
-    <div className="flex w-full flex-col items-start gap-2">
+    <div className={`flex w-full flex-col items-start gap-2 ${multiline ? "flex-1" : ""}`}>
       <label htmlFor={id} className="text-ui-m text-text">
         {label}
       </label>
@@ -53,7 +56,7 @@ export function FormField({
           {...(rest as ComponentPropsWithoutRef<"textarea">)}
           {...shared}
           rows={3}
-          className={`${input} resize-none rounded-card`}
+          className={`${input} flex-1 resize-none rounded-card`}
         />
       ) : (
         <input {...rest} {...shared} type={type} className={`${input} rounded-control`} />
