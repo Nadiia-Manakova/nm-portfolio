@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 
 type Pair = { fg: string; bg: string; note: string };
 
@@ -57,12 +57,13 @@ function verdict(r: number) {
 export function ContrastTable() {
   const [rows, setRows] = useState<(Pair & { r: number | null })[]>([]);
 
-  useEffect(() => {
-    setRows(PAIRS.map((p) => ({ ...p, r: ratio(resolve(p.fg), resolve(p.bg)) })));
+  // Token colours can only be read from a mounted page, so measure when the table appears.
+  const measure = useCallback((node: HTMLDivElement | null) => {
+    if (node) setRows(PAIRS.map((p) => ({ ...p, r: ratio(resolve(p.fg), resolve(p.bg)) })));
   }, []);
 
   return (
-    <div className="overflow-x-auto text-text">
+    <div ref={measure} className="overflow-x-auto text-text">
       <table className="w-full border-collapse text-left text-ui-m">
         <thead>
           <tr className="border-b border-text">
