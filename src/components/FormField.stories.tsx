@@ -13,6 +13,8 @@ const description = `
 | \`error\` | текст помилки; якщо заданий, поле в стані помилки | немає |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
 | \`multiline\` | багаторядкове поле: щонайменше 3 рядки, заповнює вільну висоту батьківського flex-стовпчика | \`false\` |
+| \`id\` | власний id поля, для посилань зі зведення помилок | створюється сам |
+| \`autoComplete\` | підказка браузеру для автозаповнення: \`name\`, \`email\`, \`off\` тощо | немає |
 | \`placeholder\`, \`type\`, \`name\`, \`onChange\` та інші атрибути поля | як у звичайного input | \`type="text"\` |
 
 ## Варіанти і стани
@@ -21,7 +23,7 @@ const description = `
 - **hover**: межа темнішає до \`text\`.
 - **focus**: контур \`text\` товщиною 2 з відступом від поля, видно при навігації клавішею Tab. Контраст контуру з фоном 15,45:1 (потрібно не менше 3:1).
 - **заповнене**: у полі є значення, текст \`text\`.
-- **помилка**: межа \`danger\`, під полем іконка і текст помилки кольором \`danger\` (контраст 6,19:1). Поле має \`aria-invalid\`, текст помилки зв'язаний з ним через \`aria-describedby\`.
+- **помилка**: межа \`danger\`, під полем іконка і текст помилки (перед ним прихований префікс «Помилка:» для скрінрідерів) кольором \`danger\` (контраст 6,19:1). Поле має \`aria-invalid\`, текст помилки зв'язаний з ним через \`aria-describedby\`.
 - **disabled**: заливка \`surface-deco\`, текст і межа \`text-muted\`, курсор «заборонено», hover не діє.
 
 Підпис завжди над полем і зв'язаний з ним через \`label\`.
@@ -41,12 +43,16 @@ const description = `
 - Помилку показуй текстом під полем, а не лише кольором: у ній має бути сказано, що виправити.
 - Для кількох рядків тексту увімкни \`multiline\`; для вибору зі списку потрібен інший компонент.
 
+## Зведення помилок
+
+Задай полю \`id\` і посилайся на нього: \`<TextLink href="#email">Вкажіть коректний email</TextLink>\`.
+
 ## Як брати в код
 
 \`\`\`tsx
 import { FormField } from "@/components/FormField";
 
-<FormField label="Пошта" name="email" type="email" placeholder="name@example.com" />
+<FormField label="Пошта" id="email" name="email" type="email" autoComplete="email" />
 
 <FormField label="Пошта" defaultValue="name@" error="Вкажіть повну адресу пошти." />
 \`\`\`
@@ -65,6 +71,8 @@ const meta = {
     error: { control: "text" },
     disabled: { control: "boolean" },
     multiline: { control: "boolean" },
+    id: { control: "text" },
+    autoComplete: { control: "text" },
     placeholder: { control: "text" },
   },
   args: {
@@ -74,6 +82,8 @@ const meta = {
     error: "",
     disabled: false,
     multiline: false,
+    id: "email",
+    autoComplete: "email",
   },
 } satisfies Meta<typeof FormField>;
 

@@ -3,6 +3,8 @@ import type { ComponentPropsWithoutRef } from "react";
 
 export interface FormFieldProps
   extends Omit<ComponentPropsWithoutRef<"input">, "className" | "id"> {
+  /** Власний id поля, щоб на нього посилатися (зведення помилок). Без нього id створюється сам. */
+  id?: string;
   /** Підпис над полем. Обов'язковий: завжди показується над полем. */
   label: string;
   /** Текст помилки. Якщо заданий, поле в стані помилки: межа `danger`, іконка і текст під полем. */
@@ -35,12 +37,14 @@ export function FormField({
   disabled = false,
   type = "text",
   multiline = false,
+  id,
   ...rest
 }: FormFieldProps) {
-  const id = useId();
-  const errorId = `${id}-error`;
+  const generatedId = useId();
+  const fieldId = id ?? generatedId;
+  const errorId = `${fieldId}-error`;
   const shared = {
-    id,
+    id: fieldId,
     disabled,
     "aria-invalid": error ? true : undefined,
     "aria-describedby": error ? errorId : undefined,
@@ -48,7 +52,7 @@ export function FormField({
 
   return (
     <div className={`flex w-full flex-col items-start gap-2 ${multiline ? "flex-1" : ""}`}>
-      <label htmlFor={id} className="text-ui-m text-text">
+      <label htmlFor={fieldId} className="text-ui-m text-text">
         {label}
       </label>
       {multiline ? (
@@ -77,7 +81,10 @@ export function FormField({
             <path d="M8 4.5v4" />
             <path d="M8 11v.01" />
           </svg>
-          {error}
+          <span>
+            <span className="sr-only">Помилка: </span>
+            {error}
+          </span>
         </p>
       )}
     </div>
