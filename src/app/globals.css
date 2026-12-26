@@ -108,3 +108,11 @@
   border-left-style: solid;
   border-left-width: 1.5px;
 }
+
+/* Автозаповнення браузера не перефарбовує поля: фон і текст лишаються з токенів дизайн-системи. */
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 100vmax var(--color-canvas) inset;
+  -webkit-text-fill-color: var(--color-text);
+  caret-color: var(--color-text);
+}

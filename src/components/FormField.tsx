@@ -9,6 +9,8 @@ export interface FormFieldProps
   label: string;
   /** Текст помилки. Якщо заданий, поле в стані помилки: межа `danger`, іконка і текст під полем. */
   error?: string;
+  /** Підказка під полем. Поки є помилка, замість неї показується її текст. */
+  hint?: string;
   /** Вимкнене поле. */
   disabled?: boolean;
   /**
@@ -21,9 +23,11 @@ export interface FormFieldProps
 const input =
   "w-full border-thin border-text-muted bg-canvas px-4 py-3 " +
   "font-sans text-ui-m text-text placeholder:text-text-muted " +
-  "outline-offset-2 focus-visible:outline-2 focus-visible:outline-text " +
   "hover:border-text " +
   "aria-invalid:border-danger " +
+  // Фокус: межа того самого кольору стає товщою.
+  "focus-visible:border-text-muted focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-text-muted " +
+  "aria-invalid:focus-visible:border-danger aria-invalid:focus-visible:outline-danger " +
   "disabled:cursor-not-allowed disabled:border-text-muted disabled:bg-surface-deco " +
   "disabled:text-text-muted";
 
@@ -34,6 +38,7 @@ const input =
 export function FormField({
   label,
   error,
+  hint,
   disabled = false,
   type = "text",
   multiline = false,
@@ -43,11 +48,13 @@ export function FormField({
   const generatedId = useId();
   const fieldId = id ?? generatedId;
   const errorId = `${fieldId}-error`;
+  const hintId = `${fieldId}-hint`;
+  const describedBy = error ? errorId : hint ? hintId : undefined;
   const shared = {
     id: fieldId,
     disabled,
     "aria-invalid": error ? true : undefined,
-    "aria-describedby": error ? errorId : undefined,
+    "aria-describedby": describedBy,
   };
 
   return (
@@ -64,6 +71,11 @@ export function FormField({
         />
       ) : (
         <input {...rest} {...shared} type={type} className={`${input} rounded-control`} />
+      )}
+      {!error && hint && (
+        <p id={hintId} className="text-ui-s text-text-muted">
+          {hint}
+        </p>
       )}
       {error && (
         <p id={errorId} className="flex items-center gap-2 text-ui-s text-danger">

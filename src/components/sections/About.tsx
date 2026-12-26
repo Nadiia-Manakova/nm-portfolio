@@ -2,7 +2,7 @@ import Image from "next/image";
 import { TextLink } from "@/components/TextLink";
 import flatlay from "@/assets/photos/flatlay.webp";
 import reading from "@/assets/photos/reading.webp";
-import standing from "@/assets/photos/standing.webp";
+import typing from "@/assets/photos/typing.webp";
 import { SplitSection } from "./SplitSection";
 
 const photo = "relative aspect-cover overflow-hidden rounded-card";
@@ -35,7 +35,7 @@ export function About({ as }: { as?: "h1" | "h2" }) {
         <Image src={flatlay} alt="" fill sizes="(min-width: 64rem) 30vw, 100vw" className="object-cover" />
       </div>
       <div className={`${photo} lg:col-span-4 lg:col-start-9 lg:row-span-2 lg:row-start-2 lg:self-start`}>
-        <Image src={standing} alt="" fill sizes="(min-width: 64rem) 30vw, 100vw" className="object-cover" />
+        <Image src={typing} alt="" fill sizes="(min-width: 64rem) 30vw, 100vw" className="object-cover" />
       </div>
     </SplitSection>
   );

@@ -68,8 +68,8 @@
 Лежать у `src/components/`, історія поруч (`<Компонент>.stories.tsx`, одна історія на компонент, `title` латиницею).
 
 - `Button` (Components/Button). `variant`: `primary` (темна), `secondary` (з межею), `soft` (персикова); `icon` (іконка в темному колі праворуч); `size`: `md`, `lg`; `disabled`, `disabledReason`. Ховер: primary і soft стають `accent`, secondary отримує `bg-surface-deco`, усі на 2px вгору. Disabled через `aria-disabled`, пояснення під кнопкою звʼязане через `aria-describedby`.
-- `FormField` (Components/FormField). Поле з підписом над ним: `label`, `defaultValue`, `error`, `disabled`, `multiline` (textarea, щонайменше 3 рядки, заповнює вільну висоту), `id` (власний, для посилань зі зведення помилок; без нього створюється сам), `autoComplete` та інші атрибути input. Стани: default, hover, focus, disabled, помилка (межа `danger`, іконка й текст під полем із прихованим префіксом «Помилка:», `aria-invalid`, `aria-describedby`). Межа `text-muted`, не `line`.
-- `Checkbox` (Components/Checkbox). Прапорець із підписом: `label`, `error`, `disabled`, `defaultChecked` й атрибути input.
+- `FormField` (Components/FormField). Поле з підписом над ним: `label`, `defaultValue`, `error`, `hint` (підказка під полем, поки немає помилки), `disabled`, `multiline` (textarea, щонайменше 3 рядки, заповнює вільну висоту), `id` (власний, для посилань зі зведення помилок; без нього створюється сам), `autoComplete` та інші атрибути input. Стани: default, hover, focus, disabled, помилка (межа `danger`, іконка й текст під полем із прихованим префіксом «Помилка:», `aria-invalid`, `aria-describedby`). Межа `text-muted`, не `line`.
+- `Checkbox` (Components/Checkbox). Прапорець із підписом: `label`, `error`, `disabled`, `defaultChecked`, `id` (для посилань зі зведення помилок) й атрибути input. Помилка має прихований префікс «Помилка:».
 - `TextLink` (Components/TextLink). Підкреслене посилання: `href`, `tone` (`default`, `inverse` для темного фону), `disabled`. Розмір тексту бере від батьківського елемента.
 - `WorkCard` (Components/WorkCard). Клікабельна картка роботи, весь блок — посилання: `title`, `description`, `href`, `image` (імпорт із `src/assets`), `imageAlt`. Приклад обкладинки: `work-cover-sample.svg`.
 - `Navigation` (Components/Navigation). `items` (`{ label, href }`), `activeHref`, `label`, `menuLabel`, `menuExtra` (мови й CV у меню-бургері). Від 768px пункти в рядок через «·», на вузькому екрані кнопка-бургер праворуч, `menuLabel` це її назва для скрінрідерів (відкрите меню поверх контенту, закривається Escape). Активний пункт: підкреслення, вага 600, `aria-current="page"`.
@@ -90,10 +90,18 @@
 - Ширини курсу в класах Tailwind: 375 — без префікса, 768 — `md:`, 1024 — `lg:`, 1440 — `xl:` (діє від 1280). `sm:` і `2xl:` не використовувати.
 - Секції сторінок лежать у `src/components/sections/`, кожна окремим компонентом. Це не компоненти дизайн-системи, історії в Storybook їм не потрібні.
 - Використовуй готові компоненти замість нових. Новий компонент створюй, лише якщо готового немає.
-- Кожен інтерактивний елемент має стани default, hover, focus (`focus-visible:outline-2 focus-visible:outline-text`) і disabled; поле форми ще й стан помилки.
+- Кожен інтерактивний елемент має стани default, hover, focus (`focus-visible:outline-2 focus-visible:outline-text`; у полях і прапорці замість темного контуру товщає власна межа) і disabled; поле форми ще й стан помилки.
 - Вимкнену кнопку роби через `aria-disabled` з поясненням (`disabledReason`), а не атрибутом `disabled`.
 - Картинки лежать у `src/assets` і імпортуються (`import img from "@/assets/..."`), не з рядкових шляхів.
 - Після змін у компонентах оновлюй його історію й документацію в Storybook (скіл `storybook`).
+
+## Форма заявки
+
+- Форма в `src/components/sections/Contact.tsx` (`id="contact"`). Серверна функція `sendContact` у `src/components/sections/contact-action.ts`; тексти, перевірки й типи поруч, у `contact-form.ts`.
+- Після перевірки полів і пастки для ботів лист надсилається через Resend (`resend.emails.send()`) на пошту власниці, `replyTo` — пошта відвідувача. Відправник `onboarding@resend.dev`.
+- Ключ у змінній `RESEND_API_KEY`: локально в `.env.local`, на сайті в налаштуваннях Vercel (Environment Variables). У код ключ не записувати.
+- Файли `.env*` не відкриваємо й не читаємо. Вони в `.gitignore`.
+- Будь-який збій надсилання: форма лишається з введеним, над нею повідомлення `sendFailed`, помилка в `console.error` на сервері без ключа.
 
 ## Посилання
 

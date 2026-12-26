@@ -12,20 +12,21 @@ const description = `
 | \`defaultChecked\` | \`true\`, \`false\` | \`false\` |
 | \`error\` | текст помилки | немає |
 | \`disabled\` | \`true\`, \`false\` | \`false\` |
+| \`id\` | власний id, для посилань зі зведення помилок | створюється сам |
 | \`name\`, \`onChange\` та інші атрибути input | як у звичайного прапорця | немає |
 
 ## Варіанти і стани
 
 - **default**: порожній квадрат з межею \`text-muted\`.
 - **hover**: межа темнішає до \`text\`.
-- **focus**: контур \`text\`, видно при навігації клавішею Tab.
-- **позначений**: квадрат залитий \`text\`.
-- **помилка**: межа \`danger\`, під прапорцем текст помилки, зв'язаний через \`aria-describedby\`.
+- **focus**: межа стає товщою.
+- **позначений**: квадрат залитий \`accent\`.
+- **помилка**: межа \`danger\`, під прапорцем текст помилки (перед ним прихований префікс «Помилка:»), зв'язаний через \`aria-describedby\`.
 - **disabled**: заливка \`surface-deco\`, підпис \`text-muted\`, курсор «заборонено».
 
 ## Токени
 
-\`text\`, \`text-muted\`, \`canvas\`, \`surface-deco\`, \`danger\`; \`text-ui-m\`, \`text-ui-s\`; \`border-thin\`; відступ \`gap-2\`.
+\`text\`, \`text-muted\`, \`accent\`, \`canvas\`, \`surface-deco\`, \`danger\`; \`text-ui-m\`, \`text-ui-s\`; \`border-thin\`; відступ \`gap-2\`.
 
 ## Коли використовувати
 
@@ -49,12 +50,14 @@ const meta = {
     label: { control: "text" },
     defaultChecked: { control: "boolean" },
     error: { control: "text" },
+    id: { control: "text" },
     disabled: { control: "boolean" },
   },
   args: {
     label: "Я згоджуюсь на обробку моїх даних",
     defaultChecked: false,
     error: "",
+    id: "consent",
     disabled: false,
   },
 } satisfies Meta<typeof Checkbox>;
