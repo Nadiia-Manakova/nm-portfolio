@@ -10,7 +10,7 @@
 - Меню: «Кейси» (`/cases`) · «Про мене» (`/about`) · «Контакти» (`/contact`) · «Відгуки» (`/reviews`)
 - Логотип: «Nadiia Manakova» (`/`)
 - Перемикач: EN | DE | UA (обрана UA)
-- Кнопка: «Завантажити CV» (поки веде на `/contact`)
+- Кнопка: «Завантажити CV» (завантажує `public/cv.pdf`)
 
 **Компоненти:** `Navigation`, `LanguageSwitch`, `Button` (`secondary`).
 
@@ -97,7 +97,7 @@
 - Після відправлення: «Дякую! Повідомлення надіслано.»
 - Збій надсилання: «Заявка не надіслалась. Спробуйте ще раз або напишіть мені на nadiiamanakova33@gmail.com»
 - Посилання: [LinkedIn](https://www.linkedin.com/in/nadiia-manakova/), [GitHub](https://github.com/Nadiia-Manakova), [Behance](https://www.behance.net/nadiia_manakova)
-- Кнопка: «Завантажити CV» (поки показує «Файл CV ще додається.»)
+- Кнопка: «Завантажити CV» (завантажує `public/cv.pdf`)
 
 **Компоненти:** `SplitSection`, `FormField`, `Checkbox`, `TextLink`, `Button`.
 
@@ -130,7 +130,6 @@
 
 ## Відкриті питання
 
-- Файлу `public/cv.pdf` немає: кнопки CV поки нічого не завантажують.
 - Перемикач мов не перекладає сторінку.
 - Є прапорець згоди, але немає тексту про те, як обробляються дані.
 - Рік у футері записаний вручну.

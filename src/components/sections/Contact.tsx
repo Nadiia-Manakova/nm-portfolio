@@ -19,6 +19,7 @@ import {
   validateContact,
 } from "./contact-form";
 import type { ContactErrors, ContactField } from "./contact-form";
+import { downloadCv } from "./download-cv";
 import { DownloadIcon } from "./DownloadIcon";
 import { SplitSection } from "./SplitSection";
 
@@ -35,7 +36,6 @@ export function Contact({ as }: { as?: "h1" | "h2" }) {
     sendContact,
     initialContactState,
   );
-  const [cvNote, setCvNote] = useState("");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const failureRef = useRef<HTMLParagraphElement>(null);
   const invalidFields = contactFields.filter((field) => errors[field]);
@@ -206,18 +206,11 @@ export function Contact({ as }: { as?: "h1" | "h2" }) {
               ))}
             </ul>
             <div className="ml-auto">
-              <Button
-                variant="secondary"
-                icon={<DownloadIcon />}
-                onClick={() => setCvNote("Файл CV ще додається.")}
-              >
+              <Button variant="secondary" icon={<DownloadIcon />} onClick={downloadCv}>
                 Завантажити CV
               </Button>
             </div>
           </div>
-          <p role="status" className={cvNote ? "mt-2 text-right text-ui-s text-text-muted" : ""}>
-            {cvNote}
-          </p>
         </div>
       </div>
     </SplitSection>

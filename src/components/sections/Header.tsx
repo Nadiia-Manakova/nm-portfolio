@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { Button } from "@/components/Button";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { Navigation } from "@/components/Navigation";
+import { downloadCv } from "./download-cv";
 import { DownloadIcon } from "./DownloadIcon";
 
 const menu = [
@@ -22,13 +23,12 @@ const languages = [
 
 export function Header() {
   const pathname = usePathname();
-  const router = useRouter();
 
   // Shown in the header row from md, and inside the burger menu below it.
   const controls = (
     <>
       <LanguageSwitch languages={languages} defaultValue="ua" />
-      <Button variant="secondary" icon={<DownloadIcon />} onClick={() => router.push("/contact")}>
+      <Button variant="secondary" icon={<DownloadIcon />} onClick={downloadCv}>
         Завантажити CV
       </Button>
     </>
