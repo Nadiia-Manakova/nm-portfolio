@@ -94,6 +94,7 @@
 - Вимкнену кнопку роби через `aria-disabled` з поясненням (`disabledReason`), а не атрибутом `disabled`.
 - Картинки лежать у `src/assets` і імпортуються (`import img from "@/assets/..."`), не з рядкових шляхів.
 - Після змін у компонентах оновлюй його історію й документацію в Storybook (скіл `storybook`).
+- Шапка і футер — лише в `src/app/layout.tsx`, сторінки їх не повторюють.
 
 ## Форма заявки
 
@@ -107,5 +108,6 @@
 
 - План сайту: `site-plan.md` (у корені проєкту).
 - Опис головної сторінки (секції, тексти, поведінка на ширинах): `docs/homepage.md`.
+- Спільне для всіх сторінок (навігація й футер): `docs/layout.md`.
 - Storybook: `npm run storybook`, http://localhost:6006 (сторінка токенів: Foundations/Tokens).
 - Репозиторій: https://github.com/Nadiia-Manakova/nm-portfolio
