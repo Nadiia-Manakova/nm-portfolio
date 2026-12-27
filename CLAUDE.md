@@ -108,6 +108,7 @@
 
 - План сайту: `site-plan.md` (у корені проєкту).
 - Опис головної сторінки (секції, тексти, поведінка на ширинах): `docs/homepage.md`.
+- Опис сторінки «Про мене» (`/about`): `docs/about.md`.
 - Спільне для всіх сторінок (навігація й футер): `docs/layout.md`.
 - Storybook: `npm run storybook`, http://localhost:6006 (сторінка токенів: Foundations/Tokens).
 - Репозиторій: https://github.com/Nadiia-Manakova/nm-portfolio
